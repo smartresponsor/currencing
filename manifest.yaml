@@ -83,7 +83,7 @@ symfony_config:
 
 
 api_contract:
-  openapi: "docs/api/currencing.openapi.yaml"
+  openapi: "config/openapi/currency_openapi.yaml"
   http_examples: "docs/api/currencing.http"
   endpoints_manifest: "delivery/release/currencing-endpoints.json"
 

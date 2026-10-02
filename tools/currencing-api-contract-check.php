@@ -30,7 +30,7 @@ function must_read(string $root, string $relative, array &$errors): string
     return $contents;
 }
 
-$openapi = must_read($root, 'docs/api/currencing.openapi.yaml', $errors);
+$openapi = must_read($root, 'config/openapi/currency_openapi.yaml', $errors);
 $http = must_read($root, 'docs/api/currencing.http', $errors);
 $manifestContents = must_read($root, 'delivery/release/currencing-endpoints.json', $errors);
 

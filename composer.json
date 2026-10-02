@@ -2,7 +2,7 @@
   "name": "currencing/currency",
   "description": "Currencing process app",
   "type": "symfony-bundle",
-  "license": "proprietary",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "minimum-stability": "dev",
   "prefer-stable": true,
   "require": {
@@ -17,6 +17,7 @@
     "ext-intl": "*",
     "easycorp/easyadmin-bundle": "^5.0",
     "interfacing/interface": "dev-master",
+    "nelmio/api-doc-bundle": "^5.0",
     "php": "^8.4",
     "symfony/asset": "^8.1",
     "symfony/console": "^8.1",
@@ -135,6 +136,16 @@
         "symlink": true,
         "versions": {
           "cruding/crud": "dev-master"
+        }
+      }
+    },
+    {
+      "type": "path",
+      "url": "../Failing",
+      "options": {
+        "symlink": true,
+        "versions": {
+          "failing/failure": "dev-master"
         }
       }
     },

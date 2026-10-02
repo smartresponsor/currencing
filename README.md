@@ -192,7 +192,7 @@ php tools/currencing-autoload-smoke-check.php
 Currencing now includes API contract artifacts:
 
 ```text
-docs/api/currencing.openapi.yaml
+config/openapi/currency_openapi.yaml
 docs/api/currencing.http
 docs/api/currencing-endpoints.md
 delivery/release/currencing-endpoints.json

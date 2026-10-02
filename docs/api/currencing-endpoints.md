@@ -41,7 +41,7 @@ currencing_admin_preview_currencies
 ## Contract files
 
 ```text
-docs/api/currencing.openapi.yaml
+config/openapi/currency_openapi.yaml
 docs/api/currencing.http
 ```
 

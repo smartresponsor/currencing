@@ -10,7 +10,7 @@ final class CurrencingApiContractFilesTest extends TestCase
 {
     public function testApiContractFilesExist(): void
     {
-        self::assertFileExists(__DIR__.'/../../docs/api/currencing.openapi.yaml');
+        self::assertFileExists(__DIR__.'/../../config/openapi/currency_openapi.yaml');
         self::assertFileExists(__DIR__.'/../../docs/api/currencing.http');
         self::assertFileExists(__DIR__.'/../../delivery/release/currencing-endpoints.json');
     }

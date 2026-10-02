@@ -5,7 +5,7 @@ M15 adds API contract artifacts for host apps, Interfacing, tests, and automatio
 ## Added files
 
 ```text
-docs/api/currencing.openapi.yaml
+config/openapi/currency_openapi.yaml
 docs/api/currencing.http
 docs/api/currencing-endpoints.md
 delivery/release/currencing-endpoints.json

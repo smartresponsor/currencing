@@ -1,5 +1,78 @@
 # CMCP orchestration journal
 
+## engine-20260930031201-currencing-9698d1
+
+### Reconnaissance and baseline
+
+- Workspace: `D:\\PhpstormProjects\\www\\Currencing`; branch `fix/currencing-rc-parity-db-rebased-20260914`, baseline HEAD `d6a7f921a1ca98b04c44e742a798fb97f8405ece`, upstream aligned at baseline.
+- Preserved pre-existing/unowned worktree state: deleted `.gating/README.md`, modified `AGENTS.md`, modified `composer.json` license metadata, modified `src/Provider/CurrencyIntlMetadataProvider.php`, and untracked `LICENSE`/`NOTICE`. No reset, stash, cleanup, or unrelated staging was used.
+- Read current Currencing `AGENTS.md`, `README.md`, `composer.json`, `composer.prod.json`, `manifest.yaml`, orchestration journal, API/readiness documentation, repository/provider contracts, and local gate surfaces.
+- Read mandatory helper contour: current Objecting, Cruding, Viewing, Interfacing, Gating `AGENTS.md`/`README.md`/Composer contracts.
+- Read authoritative Canonization projection plus normative Canon000, Canon007, Canon018, Canon033, Canon043, Canon044, Canon056, Canon058, Canon059, Canon061 and Canon063 rules and guard matrix.
+- Market/maturity baseline: mature currency tooling keeps ISO identity, minor-unit precision, formatting, normalization and rounding explicit; provider FX sourcing and conversion pricing remain a separate responsibility. Symfony Intl already supplies canonical currency metadata/fraction-digit primitives, so Currencing should compose those rather than own rate sourcing.
+
+### Target-to-canon mapping
+
+- Canon018: `currencing/currency` => `App\\Currencing\\` plus the `Currency*` subject vocabulary; current PHP identity remains canonical.
+- Canon044/Objecting: persisted system fields remain entity-native; current Currencing mapping/query vocabulary is consistent with Objecting ownership.
+- Canon058: current `docs/api/currencing.openapi.yaml` is not a canonical OpenAPI source. The canonical source for subject `currency` must be `config/openapi/currency_openapi.yaml`.
+- Canon059: Currencing API contract checks must consume the Canon058 canonical source rather than a documentation artifact.
+- Canon061: because Currencing owns an OpenAPI contract, `nelmio/api-doc-bundle` must be a direct runtime Composer dependency.
+- Canon056/Canon063 govern first-party external `/api` parity. Current Currencing component routes are the component-local `/currencing/**` surface; this work does not invent an `/api` exposure or versioning contract.
+
+### RC-critical workstream
+
+- Materialize `config/openapi/currency_openapi.yaml` as the canonical OpenAPI source without destructive deletion of the existing documentation copy.
+- Retarget active manifests, docs, tests, and API proof tools to the canonical source.
+- Add the direct Nelmio producer dependency while preserving pre-existing `composer.json` work.
+- Re-run repository-declared gates, tests, static analysis, coding style, Composer validation and applicable Symfony/YAML checks; repair only factual Currencing-owned failures.
+
+### Growth workstream — non-blocking
+
+- Later evaluate explicit cash-fraction/cash-rounding metadata exposure from Symfony Intl when a consumer requires it. Do not move exchange-rate sourcing, historical FX, quote pricing or converted-amount calculation into Currencing.
+
+### Material execution
+
+- Added canonical OpenAPI source `config/openapi/currency_openapi.yaml`; retained the existing `docs/api/currencing.openapi.yaml` only as a non-authoritative documentation artifact because destructive operations are forbidden.
+- Retargeted `manifest.yaml`, repository/API readiness documentation, API contract tests and both API/template proof tools to the canonical source.
+- Added direct runtime `nelmio/api-doc-bundle:^5.0` per Canon061.
+- Composer resolution exposed missing root visibility for transitive `failing/failure`; added the allowed `../Failing` symlink repository with `dev-master` identity per Canon045/Canon053 without adding a direct Currencing `require` edge.
+- Reconciled `composer.lock`; current sibling path references and third-party patch versions were refreshed by Composer as part of the successful targeted Nelmio resolution. Symfony Flex registered the newly resolvable Failing bundle in `config/bundles.php` and updated `symfony.lock`.
+
+### Verification
+
+- `composer validate --strict --check-lock`: GREEN.
+- `composer gate`: GREEN (10 rules, 0 failed, 0 warnings; 3 profile-dependent rules remain skipped by the repository's current Gating invocation).
+- `composer currencing:gates`: GREEN; all 11 declared structural/runtime/API/release-candidate checks passed.
+- `composer test`: GREEN; 76 tests, 643 assertions.
+- `composer phpstan`: GREEN; no errors.
+- `composer cs:check`: GREEN; 0 of 109 files require changes.
+- `php bin/console lint:yaml config --parse-tags`: GREEN; 23 YAML files valid.
+- `php bin/console lint:container`: GREEN.
+- `doctrine:schema:validate`: mapping GREEN, local database schema ATTENTION because two already-tracked migrations are pending.
+- `composer schema:diff` reports exactly the effects of pending `Version20260922222500` and `Version20260923230500`: remove obsolete `currency_idx` and rename four Objecting identity indexes to deterministic semantic names.
+- `doctrine:migrations:status`: 5 available, 3 executed, 2 new; next `Version20260922222500`, latest `Version20260923230500`.
+- Migration execution/dry-run through Console MCP is blocked by the destructive-family policy and was not bypassed. No database mutation was performed.
+- No browser/mobile/UI source changed in this workstream; behavioral UI and screenshot evidence are not applicable.
+
+### Integration ownership
+
+- No Git staging/commit/push is performed in this checkpoint because `composer.json` contained a pre-existing unowned license edit before this task, while this task necessarily added Canon061/Canon045 changes to the same file. Whole-file staging would absorb unrelated work and violate semantic ownership isolation.
+
+### Continuation validation checkpoint
+
+- Standalone Inspecting completed successfully with PHPStan 0 errors. It reported three non-autofixable medium heuristics: broad `CurrencyEntity` public API, low-property-cohesion on the same entity, and a 62-line `CurrencyNormalizeHttpService::__invoke()`. These are growth/design review candidates, not demonstrated RC defects; no metric-driven refactor was introduced.
+- Read-only RC validator returned `rc_diagnostic_green`; Composer validate, PHPStan, PHPUnit and path-coverage test execution all passed. Coverage execution remained 76 tests / 643 assertions.
+- RC validator emitted five placeholder-token warnings. Repository search confirmed the PHP warnings refer to the legitimate form/DTO `placeholder` field and the documentation warnings describe placeholder database credentials; they are false positives, not TODO/FIXME/STUB implementation debt.
+- `composer audit --no-interaction`: GREEN, no known security vulnerability advisories.
+- Changed/untracked PHP syntax lint: GREEN for all 5 discovered PHP files.
+- Guarded Doctrine migration dry-run plan: GREEN, exactly 2 pending migrations and 9 SQL queries, target `DoctrineMigrations\\Currencing\\Version20260923230500`; plan fingerprint `dc214d834d07cad6e7d5d0dec3763fe079d4aa6aad44df6a03d1e96977f3683c`.
+- The migration plan was initially not executed because the task-level `Destructive operations: FORBIDDEN` contract remained authoritative. On explicit follow-up authorization (`Go migration`), the previously fingerprint-verified plan was applied in `dev`: 2 migrations executed successfully to `DoctrineMigrations\\Currencing\\Version20260923230500` using 5 SQL queries.
+- Post-migration `composer schema:diff`: GREEN, `Nothing to update - your database is already in sync with the current entity metadata.`
+- Post-migration `composer schema:parity`: GREEN.
+- Post-migration `composer currencing:gates`: GREEN across all 11 deterministic gates, including database runtime proof, schema/migration mirror, API contract, release-candidate, and standalone runtime foundation.
+
+
 ## engine-20260926090603-currencing-e19e24
 
 ### Reconnaissance and baseline

@@ -37,7 +37,7 @@ $contextProvider = m22_read_required($root, 'src/Provider/CurrencyTemplateContex
 $contextController = m22_read_required($root, 'src/Service/Http/Currency/CurrencyTemplateContextHttpService.php', $errors);
 $routes = m22_read_required($root, 'config/routes/currency_routes.yaml', $errors);
 $services = m22_read_required($root, 'config/services/currency_services.yaml', $errors);
-$apiDocs = m22_read_required($root, 'docs/api/currencing.openapi.yaml', $errors);
+$apiDocs = m22_read_required($root, 'config/openapi/currency_openapi.yaml', $errors);
 $endpointManifest = m22_read_required($root, 'delivery/release/currencing-endpoints.json', $errors);
 
 $requiredNeedles = [
