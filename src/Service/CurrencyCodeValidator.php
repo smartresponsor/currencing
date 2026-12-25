@@ -16,13 +16,19 @@ final class CurrencyCodeValidator implements CurrencyCodeValidatorInterface
 
     public function supports(string $currencyCode): bool
     {
-        return in_array(strtoupper($currencyCode), $this->currencyMetadataProvider->knownCodes(), true);
+        return in_array($this->canonical($currencyCode), $this->currencyMetadataProvider->knownCodes(), true);
     }
 
     public function assertSupported(string $currencyCode): void
     {
-        if (!$this->supports($currencyCode)) {
-            throw CurrencyUnsupportedCodeException::forCode($currencyCode);
+        $code = $this->canonical($currencyCode);
+        if (!in_array($code, $this->currencyMetadataProvider->knownCodes(), true)) {
+            throw CurrencyUnsupportedCodeException::forCode($code);
         }
+    }
+
+    private function canonical(string $currencyCode): string
+    {
+        return strtoupper(trim($currencyCode));
     }
 }
